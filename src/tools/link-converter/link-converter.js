@@ -100,8 +100,18 @@
     return value.split("\n").filter((line) => line.trim() !== "");
   }
 
+  // ── 图标（与页面模板里的图标同一套线性风格） ──
+  const ICONS = {
+    copy: '<svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>',
+    alert:
+      '<svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 8v4" /><path d="M12 16h.01" /></svg>',
+    inbox:
+      '<svg class="tool-icon tool-empty-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></svg>'
+  };
+
   // ── 结果渲染 ──
   async function copyText(text, button) {
+    const label = button.querySelector(".tool-copy-text") || button;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text);
@@ -117,13 +127,13 @@
         document.execCommand("copy");
         document.body.removeChild(helper);
       }
-      button.textContent = "已复制";
+      label.textContent = "已复制";
       button.classList.add("is-copied");
     } catch (error) {
-      button.textContent = "复制失败";
+      label.textContent = "复制失败";
     }
     setTimeout(() => {
-      button.textContent = "复制";
+      label.textContent = "复制";
       button.classList.remove("is-copied");
     }, 1600);
   }
@@ -157,7 +167,8 @@
     } else {
       const errorText = document.createElement("p");
       errorText.className = "tool-result-error";
-      errorText.textContent = `转换失败：${result.error}`;
+      errorText.innerHTML = ICONS.alert;
+      errorText.appendChild(document.createTextNode(`转换失败：${result.error}`));
       body.appendChild(errorText);
 
       if (result.hint) {
@@ -174,7 +185,11 @@
       const copyBtn = document.createElement("button");
       copyBtn.type = "button";
       copyBtn.className = "tool-copy";
-      copyBtn.textContent = "复制";
+      copyBtn.innerHTML = ICONS.copy;
+      const copyLabel = document.createElement("span");
+      copyLabel.className = "tool-copy-text";
+      copyLabel.textContent = "复制";
+      copyBtn.appendChild(copyLabel);
       copyBtn.addEventListener("click", () => copyText(result.url, copyBtn));
       item.appendChild(copyBtn);
     }
@@ -288,6 +303,7 @@
   function emptyState(title, desc) {
     return (
       '<div class="tool-empty">' +
+      ICONS.inbox +
       `<p class="tool-empty-title">${title}</p>` +
       `<p class="tool-empty-desc">${desc}</p>` +
       "</div>"

@@ -7,11 +7,6 @@ navTitle: 链接转换
 summary: 抖音口令转商品链接 · 淘宝链接简化
 keywords: 抖音口令转链接, 抖音商品链接, 淘宝链接简化, 淘宝链接太长
 schemaType: SoftwareApplication
-answer: 链接转换把抖音口令、分享短链接或淘宝 / 天猫商品链接，转换成可以直接打开的商品链接。全部在浏览器里完成，不用注册，也不会上传内容。
-points:
-  - 抖音口令和分享短链接会自动识别出商品编号
-  - 淘宝、天猫长链接只保留商品 id，生成简短链接
-  - 支持批量粘贴，结果一键复制
 faq:
   - q: 抖音口令怎么转成商品链接？
     a: 把抖音分享的口令或短链接整段粘贴进来，点击「开始转换」，工具会自动识别里面的商品编号，生成可以直接打开的商品详情链接。
@@ -25,44 +20,9 @@ faq:
 
 <section class="tool" id="link-converter">
   <div class="section-head">
-    <span class="section-index">小工具 / 链接转换</span>
     <h2 class="section-title">链接转换</h2>
-    <p class="section-desc">粘贴链接，一键生成可直接打开的商品链接。无需注册，不上传数据，全部在你的浏览器里完成。</p>
+    <p class="section-desc">抖音口令转商品链接，淘宝链接简化。浏览器本地处理，不上传。</p>
   </div>
-
-  {# 答案式正文：给搜索引擎和 AI 的可引用结论 #}
-  {% include "components/page-answer.njk" %}
-
-  <ol class="tool-steps">
-    <li class="tool-step">
-      <span class="tool-step-num">01</span>
-      <div>
-        <h3 class="tool-step-title">选择类型</h3>
-        <p class="tool-step-desc">抖音口令或链接；淘宝、天猫商品页。</p>
-      </div>
-    </li>
-    <li class="tool-step">
-      <span class="tool-step-num">02</span>
-      <div>
-        <h3 class="tool-step-title">粘贴内容</h3>
-        <p class="tool-step-desc">直接粘贴，每条链接单独一行，支持批量。</p>
-      </div>
-    </li>
-    <li class="tool-step">
-      <span class="tool-step-num">03</span>
-      <div>
-        <h3 class="tool-step-title">点击转换</h3>
-        <p class="tool-step-desc">自动识别链接中的商品编号，无需手动修改。</p>
-      </div>
-    </li>
-    <li class="tool-step">
-      <span class="tool-step-num">04</span>
-      <div>
-        <h3 class="tool-step-title">复制使用</h3>
-        <p class="tool-step-desc">结果可一键复制，也可直接打开查看。</p>
-      </div>
-    </li>
-  </ol>
 
   <div class="tool-card">
     <div class="tool-card-head">
@@ -70,26 +30,38 @@ faq:
         <button class="tool-switch-btn is-active" type="button" role="tab" aria-selected="true" data-tool="douyin">抖音转链</button>
         <button class="tool-switch-btn" type="button" role="tab" aria-selected="false" data-tool="taobao">淘宝简链</button>
       </div>
-      <span class="tool-card-meta">每条链接单独一行 · 支持批量</span>
+      <span class="tool-card-meta">
+        <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13" /><path d="M3 6h.01M3 12h.01M3 18h.01" /></svg>
+        每条链接单独一行 · 支持批量
+      </span>
     </div>
 
     <div class="tool-panel is-active" data-panel="douyin" role="tabpanel">
-      <label class="tool-label" for="douyin-input">粘贴抖音内容</label>
-      <p class="tool-help">支持抖音口令、分享短链接和商品长链接，自动从中取出商品编号，生成可直接打开的商品详情链接。</p>
+      <label class="tool-label" for="douyin-input">粘贴抖音口令或链接</label>
       <textarea id="douyin-input" class="tool-textarea" rows="6" spellcheck="false" placeholder="每条一行，例如：&#10;7.68 复制打开抖音，看看【好物推荐】…&#10;https://v.douyin.com/xxxxxxx/"></textarea>
 
       <div class="tool-actions">
-        <button id="douyin-convert-btn" class="btn btn-primary" type="button">开始转换</button>
-        <button id="douyin-clear-btn" class="btn btn-ghost" type="button">清空</button>
+        <button id="douyin-convert-btn" class="btn btn-primary" type="button">
+          <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          开始转换
+        </button>
+        <button id="douyin-clear-btn" class="btn btn-ghost" type="button">
+          <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18" /><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" /></svg>
+          清空
+        </button>
         <span id="douyin-status" class="tool-status" role="status" aria-live="polite"></span>
       </div>
 
       <div class="tool-results-head">
-        <h3 class="tool-results-title">转换结果</h3>
+        <h3 class="tool-results-title">
+          <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+          转换结果
+        </h3>
         <span id="douyin-count" class="tool-results-count">等待转换</span>
       </div>
       <div id="douyin-results" class="tool-results">
         <div class="tool-empty">
+          <svg class="tool-icon tool-empty-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></svg>
           <p class="tool-empty-title">还没有转换结果</p>
           <p class="tool-empty-desc">粘贴内容后点击「开始转换」，结果会逐条显示在这里，并可直接复制。</p>
         </div>
@@ -98,21 +70,30 @@ faq:
 
     <div class="tool-panel" data-panel="taobao" role="tabpanel">
       <label class="tool-label" for="taobao-input">粘贴淘宝 / 天猫链接</label>
-      <p class="tool-help">支持淘宝、天猫商品链接，自动取出商品编号，只保留编号生成简洁链接。</p>
       <textarea id="taobao-input" class="tool-textarea" rows="6" spellcheck="false" placeholder="每条一行，例如：&#10;https://item.taobao.com/item.htm?spm=a1z10.3-b-s.w4004&amp;id=659876543210"></textarea>
 
       <div class="tool-actions">
-        <button id="taobao-convert-btn" class="btn btn-primary" type="button">生成简链</button>
-        <button id="taobao-clear-btn" class="btn btn-ghost" type="button">清空</button>
+        <button id="taobao-convert-btn" class="btn btn-primary" type="button">
+          <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 14 10 14 10 20" /><polyline points="20 10 14 10 14 4" /><line x1="14" y1="10" x2="21" y2="3" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+          生成简链
+        </button>
+        <button id="taobao-clear-btn" class="btn btn-ghost" type="button">
+          <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18" /><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" /><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" /></svg>
+          清空
+        </button>
         <span id="taobao-status" class="tool-status" role="status" aria-live="polite"></span>
       </div>
 
       <div class="tool-results-head">
-        <h3 class="tool-results-title">简化结果</h3>
+        <h3 class="tool-results-title">
+          <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+          简化结果
+        </h3>
         <span id="taobao-count" class="tool-results-count">等待转换</span>
       </div>
       <div id="taobao-results" class="tool-results">
         <div class="tool-empty">
+          <svg class="tool-icon tool-empty-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></svg>
           <p class="tool-empty-title">还没有简化结果</p>
           <p class="tool-empty-desc">粘贴链接后点击「生成简链」，结果会逐条显示在这里，并可直接复制。</p>
         </div>
