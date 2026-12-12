@@ -92,13 +92,6 @@
   color: var(--silver);
 }
 
-.tool-help {
-  margin-bottom: 1rem;
-  color: var(--silver-dim);
-  font-size: 0.8rem;
-  line-height: 1.7;
-}
-
 .tool-textarea {
   display: block;
   width: 100%;
