@@ -8,25 +8,45 @@ module.exports = function (eleventyConfig) {
 
   // 板块化目录：src/<板块>/<条目名>/index.njk
   // 每个条目文件夹里的 css/js 原样输出到 /<板块>/<条目名>/，并自动汇总成同名集合供列表页遍历
+  // title 会用在面包屑和 llms.txt 里，新增板块只在下面加一项即可
   // （新增条目文件夹后需要重启 dev server，已有文件夹里加文件不用）
-  const sections = ["tools", "ailab"];
+  const sections = [
+    { key: "tools", title: "小工具" },
+    { key: "ailab", title: "AI 实验室" },
+  ];
   for (const section of sections) {
-    const sectionDir = path.join(__dirname, "src", section);
+    const sectionDir = path.join(__dirname, "src", section.key);
     if (!fs.existsSync(sectionDir)) continue;
 
     for (const entry of fs.readdirSync(sectionDir, { withFileTypes: true })) {
       if (!entry.isDirectory()) continue;
       eleventyConfig.addPassthroughCopy({
-        [`src/${section}/${entry.name}/*.{css,js}`]: `${section}/${entry.name}`,
+        [`src/${section.key}/${entry.name}/*.{css,js}`]: `${section.key}/${entry.name}`,
       });
     }
 
-    eleventyConfig.addCollection(section, (api) =>
+    eleventyConfig.addCollection(section.key, (api) =>
       api
-        .getFilteredByGlob(`src/${section}/*/index.njk`)
+        .getFilteredByGlob(`src/${section.key}/*/index.njk`)
         .sort((a, b) => a.inputPath.localeCompare(b.inputPath))
     );
   }
+
+  // 所有板块的聚合视图，供 llms.txt 之类需要「按板块列出全部内容」的地方使用
+  eleventyConfig.addCollection("contentSections", (api) =>
+    sections.map((section) => ({
+      key: section.key,
+      title: section.title,
+      items: api
+        .getFilteredByGlob(`src/${section.key}/*/index.njk`)
+        .sort((a, b) => a.inputPath.localeCompare(b.inputPath))
+        .map((item) => ({
+          url: item.url,
+          title: item.data.navTitle || item.data.title,
+          summary: item.data.summary || item.data.description,
+        })),
+    }))
+  );
 
   // 注册 Nunjucks 自定义过滤器
   eleventyConfig.addNunjucksFilter("year", function () {

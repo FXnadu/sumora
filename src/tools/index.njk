@@ -15,8 +15,8 @@ description: sumora 的在线小工具。
     {% for tool in collections.tools %}
     <li class="site-list-item">
       <a href="{{ tool.url }}">
-        <h4>{{ tool.data.toolName or tool.data.title }}</h4>
-        <p>{{ tool.data.toolSummary or tool.data.description }}</p>
+        <h4>{{ tool.data.navTitle or tool.data.title }}</h4>
+        <p>{{ tool.data.summary or tool.data.description }}</p>
       </a>
     </li>
     {% endfor %}

@@ -3,7 +3,15 @@
   - canonical：统一用 site.url + page.url 生成绝对地址
   - Open Graph + Twitter Card：分享到社交平台 / 被 AI 引用时展示
   - JSON-LD：交给 lib/structured-data.js 生成
-  页面需要补充时，在 front matter 写 ogImage / toolName / toolSummary / faq 即可。
+
+  页面可选 front matter（都不强制，按内容类型填）：
+    navTitle        面包屑 / 结构化数据里的短名称，默认用 title
+    summary         一句话摘要，默认用 description
+    keywords        关键词，逗号分隔或数组
+    schemaType      主实体类型，如 SoftwareApplication / Article / BlogPosting / CreativeWork
+    faq             常见问题 [{ q, a }]
+    ogImage         分享图（站内绝对路径）
+  板块名来自各板块的 <板块>.11tydata.js 里的 sectionTitle。
 #}
 {%- set pageTitle = title or site.name -%}
 {%- set pageDesc = description or site.description -%}
@@ -30,9 +38,11 @@
   url: page.url,
   title: pageTitle,
   description: pageDesc,
-  toolName: toolName,
-  toolSummary: toolSummary,
-  toolKeywords: toolKeywords,
+  sectionTitle: sectionTitle,
+  navTitle: navTitle,
+  summary: summary,
+  keywords: keywords,
+  schemaType: schemaType,
   faq: faq
 } %}
 {{ seo | jsonLd | safe }}

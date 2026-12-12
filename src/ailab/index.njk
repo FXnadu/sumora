@@ -15,8 +15,8 @@ description: sumora 的 AI 实验页。
     {% for item in collections.ailab %}
     <li class="site-list-item">
       <a href="{{ item.url }}">
-        <h4>{{ item.data.toolName or item.data.title }}</h4>
-        <p>{{ item.data.toolSummary or item.data.description }}</p>
+        <h4>{{ item.data.navTitle or item.data.title }}</h4>
+        <p>{{ item.data.summary or item.data.description }}</p>
       </a>
     </li>
     {% endfor %}

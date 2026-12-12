@@ -3,9 +3,15 @@ layout: base.njk
 title: sumora — 链接转换
 description: 粘贴链接，一键还原成商品长链接或简洁商品链接。无需注册，全部在浏览器里完成。
 bodyClass: page-mono
-toolName: 链接转换
-toolSummary: 抖音口令转商品链接 · 淘宝链接简化
-toolKeywords: 抖音口令转链接, 抖音商品链接, 淘宝链接简化, 淘宝链接太长
+navTitle: 链接转换
+summary: 抖音口令转商品链接 · 淘宝链接简化
+keywords: 抖音口令转链接, 抖音商品链接, 淘宝链接简化, 淘宝链接太长
+schemaType: SoftwareApplication
+answer: 链接转换把抖音口令、分享短链接或淘宝 / 天猫商品链接，转换成可以直接打开的商品链接。全部在浏览器里完成，不用注册，也不会上传内容。
+points:
+  - 抖音口令和分享短链接会自动识别出商品编号
+  - 淘宝、天猫长链接只保留商品 id，生成简短链接
+  - 支持批量粘贴，结果一键复制
 faq:
   - q: 抖音口令怎么转成商品链接？
     a: 把抖音分享的口令或短链接整段粘贴进来，点击「开始转换」，工具会自动识别里面的商品编号，生成可以直接打开的商品详情链接。
@@ -23,6 +29,9 @@ faq:
     <h2 class="section-title">链接转换</h2>
     <p class="section-desc">粘贴链接，一键生成可直接打开的商品链接。无需注册，不上传数据，全部在你的浏览器里完成。</p>
   </div>
+
+  {# 答案式正文：给搜索引擎和 AI 的可引用结论 #}
+  {% include "components/page-answer.njk" %}
 
   <ol class="tool-steps">
     <li class="tool-step">
