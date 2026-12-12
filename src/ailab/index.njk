@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: sumora — AI 实验室
+description: sumora 的 AI 实验页。
+---
+
+<section class="ailab" id="ailab">
+  <div class="section-head">
+    <span class="section-index">AI LAB</span>
+    <h2 class="section-title">ai lab</h2>
+    <p class="section-desc">一些关于 AI 的小实验，打开即用。</p>
+  </div>
+  {# 列表来自 src/ailab/<条目名>/index.njk 的自动扫描，新增条目不用改这里 #}
+  <ul class="site-list">
+    {% for item in collections.ailab %}
+    <li class="site-list-item">
+      <a href="{{ item.url }}">
+        <h4>{{ item.data.toolName or item.data.title }}</h4>
+        <p>{{ item.data.toolSummary or item.data.description }}</p>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

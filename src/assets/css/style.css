@@ -1,60 +1,6 @@
-:root, [data-theme="dark"] {
-  /* 夏日暮色：深海军蓝底 + 珊瑚/沙金/海沫点缀 */
-  --bg: #0c1118;
-  --bg-deep: #070a0f;
-  --surface: rgba(255, 248, 231, 0.04);
-  --surface-strong: rgba(255, 248, 231, 0.07);
-  --border: rgba(255, 248, 231, 0.08);
-  --border-hover: rgba(255, 248, 231, 0.18);
-  --ice: #7a9ca8;
-  --silver: #fff8e7;
-  --violet: #e89a8c;
-  --ice-dim: rgba(122, 156, 168, 0.65);
-  --silver-dim: rgba(255, 248, 231, 0.55);
-  --violet-dim: rgba(232, 154, 140, 0.5);
-  --header-bg: rgba(12, 17, 24, 0.65);
-  --footer-bg: rgba(12, 17, 24, 0.7);
-  --star-color: 255, 248, 231;
-  --nebula-1: rgba(232, 154, 140, 0.14);
-  --nebula-2: rgba(122, 156, 168, 0.1);
-  --nebula-3: rgba(232, 154, 140, 0.06);
-  --sun: #f2c46a;
-  --sea: #7a9ca8;
-  --coral: #e89a8c;
-  --sand: #d4c4a8;
-  --sky: #9fb4c7;
+/* 站点通用样式：布局、共享组件。
+   主题变量与切换按钮见 theme.css；单个页面的专属样式（如 tools.css）按需在页面里引入。 */
 
-  --radius: 1rem;
-  --font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-
-[data-theme="light"] {
-  /* 夏日白昼：暖沙纸白底 + 海蓝/珊瑚/阳光金 */
-  --bg: #f7f4ed;
-  --bg-deep: #ede8dd;
-  --surface: rgba(36, 38, 43, 0.035);
-  --surface-strong: rgba(36, 38, 43, 0.06);
-  --border: rgba(36, 38, 43, 0.1);
-  --border-hover: rgba(36, 38, 43, 0.22);
-  --ice: #4a7a8a;
-  --silver: #2b2622;
-  --violet: #c46a5c;
-  --ice-dim: rgba(74, 122, 138, 0.72);
-  --silver-dim: rgba(43, 38, 34, 0.62);
-  --violet-dim: rgba(196, 106, 92, 0.55);
-  --header-bg: #f7f4ed;
-  --footer-bg: #f7f4ed;
-  --star-color: 115, 118, 125;
-  --nebula-1: rgba(196, 106, 92, 0.1);
-  --nebula-2: rgba(74, 122, 138, 0.08);
-  --nebula-3: rgba(196, 106, 92, 0.06);
-  --sun: #e9a93e;
-  --sea: #4a7a8a;
-  --coral: #c46a5c;
-  --sand: #b8a88c;
-  --sky: #7a9aaa;
-}
 
 * {
   margin: 0;
@@ -62,12 +8,6 @@
   box-sizing: border-box;
 }
 
-/* 主题切换瞬间：禁用所有过渡，切换完一帧后自动恢复（由 space.js 控制） */
-.theme-switching *,
-.theme-switching *::before,
-.theme-switching *::after {
-  transition: none !important;
-}
 
 html {
   scroll-behavior: smooth;
@@ -83,6 +23,7 @@ body {
   overflow-x: hidden;
   transition: color 0.4s ease, background 0.4s ease;
 }
+
 
 
 
@@ -433,6 +374,19 @@ section {
   font-size: 1rem;
 }
 
+/* 列表型二级页面顶部留白：避开右上角固定的主题按钮 */
+.tool,
+.ailab {
+  padding-top: 8rem;
+}
+
+@media (max-width: 640px) {
+  .tool,
+  .ailab {
+    padding-top: 6rem;
+  }
+}
+
 /* Mission 理念 — 纯文本流，类 Markdown */
 .mission h2 {
   font-family: var(--font-display);
@@ -588,6 +542,7 @@ section {
   }
 }
 
+
 /* 页脚 */
 .site-footer {
   position: relative;
@@ -659,6 +614,26 @@ section {
 
 .footer-beian:hover {
   color: var(--ice);
+}
+
+/* 子页页脚：单行居中，不写备案号，与首页版刻意不同 */
+.site-footer--compact {
+  padding: 2.5rem 4vw;
+}
+
+.footer-compact {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  text-align: center;
+}
+
+.footer-compact .footer-copy {
+  opacity: 0.8;
 }
 
 /* 响应式 */

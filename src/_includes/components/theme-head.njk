@@ -1,0 +1,16 @@
+{# 主题初始化：在样式表之前写入 data-theme，避免首屏闪烁。由 base.njk 统一引入，页面无需关心。 #}
+<script>
+  (function () {
+    var theme = null;
+    try {
+      theme = localStorage.getItem("sumora-theme");
+    } catch (e) {
+      // 隐私模式等存储不可用，按系统偏好继续
+    }
+    if (theme !== "light" && theme !== "dark") {
+      var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+      theme = prefersLight ? "light" : "dark";
+    }
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>

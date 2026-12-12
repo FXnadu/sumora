@@ -1,0 +1,173 @@
+/* ─────────────────────────────────────────────
+   主题层（全站复用）
+   - 深浅色设计变量
+   - 主题切换按钮
+   由 base.njk 在所有页面样式之前引入；新页面无需重复引入。
+   页面专属样式放 style.css 或各自的页面样式文件。
+   ───────────────────────────────────────────── */
+
+:root, [data-theme="dark"] {
+  /* 夏日暮色：深海军蓝底 + 珊瑚/沙金/海沫点缀 */
+  --bg: #0c1118;
+  --bg-deep: #070a0f;
+  --surface: rgba(255, 248, 231, 0.04);
+  --surface-strong: rgba(255, 248, 231, 0.07);
+  --border: rgba(255, 248, 231, 0.08);
+  --border-hover: rgba(255, 248, 231, 0.18);
+  --ice: #7a9ca8;
+  --silver: #fff8e7;
+  --violet: #e89a8c;
+  --ice-dim: rgba(122, 156, 168, 0.65);
+  --silver-dim: rgba(255, 248, 231, 0.55);
+  --violet-dim: rgba(232, 154, 140, 0.5);
+  --header-bg: rgba(12, 17, 24, 0.65);
+  --footer-bg: rgba(12, 17, 24, 0.7);
+  --star-color: 255, 248, 231;
+  --nebula-1: rgba(232, 154, 140, 0.14);
+  --nebula-2: rgba(122, 156, 168, 0.1);
+  --nebula-3: rgba(232, 154, 140, 0.06);
+  --sun: #f2c46a;
+  --sea: #7a9ca8;
+  --coral: #e89a8c;
+  --sand: #d4c4a8;
+  --sky: #9fb4c7;
+
+  --radius: 1rem;
+  --font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+[data-theme="light"] {
+  /* 夏日白昼：暖沙纸白底 + 海蓝/珊瑚/阳光金 */
+  --bg: #f7f4ed;
+  --bg-deep: #ede8dd;
+  --surface: rgba(36, 38, 43, 0.035);
+  --surface-strong: rgba(36, 38, 43, 0.06);
+  --border: rgba(36, 38, 43, 0.1);
+  --border-hover: rgba(36, 38, 43, 0.22);
+  --ice: #4a7a8a;
+  --silver: #2b2622;
+  --violet: #c46a5c;
+  --ice-dim: rgba(74, 122, 138, 0.72);
+  --silver-dim: rgba(43, 38, 34, 0.62);
+  --violet-dim: rgba(196, 106, 92, 0.55);
+  --header-bg: #f7f4ed;
+  --footer-bg: #f7f4ed;
+  --star-color: 115, 118, 125;
+  --nebula-1: rgba(196, 106, 92, 0.1);
+  --nebula-2: rgba(74, 122, 138, 0.08);
+  --nebula-3: rgba(196, 106, 92, 0.06);
+  --sun: #e9a93e;
+  --sea: #4a7a8a;
+  --coral: #c46a5c;
+  --sand: #b8a88c;
+  --sky: #7a9aaa;
+}
+
+/* 黑白单色页面（body.page-mono）：去掉彩色强调，只用黑、白与灰阶建立层次 */
+[data-theme="dark"] body.page-mono {
+  --bg: #000;
+  --bg-deep: #000;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-strong: rgba(255, 255, 255, 0.09);
+  --border: rgba(255, 255, 255, 0.16);
+  --border-hover: rgba(255, 255, 255, 0.4);
+  --ice: #fff;
+  --ice-dim: rgba(255, 255, 255, 0.55);
+  --silver: #fff;
+  --silver-dim: rgba(255, 255, 255, 0.62);
+  --violet: #fff;
+  --violet-dim: rgba(255, 255, 255, 0.45);
+  --coral: #fff;
+  --header-bg: rgba(0, 0, 0, 0.65);
+  --footer-bg: rgba(0, 0, 0, 0.7);
+  --star-color: 255, 255, 255;
+}
+
+[data-theme="light"] body.page-mono {
+  --bg: #fff;
+  --bg-deep: #f4f4f4;
+  --surface: rgba(0, 0, 0, 0.03);
+  --surface-strong: rgba(0, 0, 0, 0.07);
+  --border: rgba(0, 0, 0, 0.16);
+  --border-hover: rgba(0, 0, 0, 0.5);
+  --ice: #000;
+  --ice-dim: rgba(0, 0, 0, 0.55);
+  --silver: #000;
+  --silver-dim: rgba(0, 0, 0, 0.66);
+  --violet: #000;
+  --violet-dim: rgba(0, 0, 0, 0.45);
+  --coral: #000;
+  --header-bg: #fff;
+  --footer-bg: #fff;
+  --star-color: 0, 0, 0;
+}
+
+/* 主题切换瞬间：禁用所有过渡，切换完一帧后自动恢复（由 theme.js 控制） */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* 全站深浅色切换按钮 */
+.theme-toggle {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--silver-dim);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--silver);
+  border-color: var(--border-hover);
+}
+
+.theme-toggle:focus-visible {
+  outline: 1px solid var(--border-hover);
+  outline-offset: 2px;
+}
+
+.theme-toggle-icon {
+  display: block;
+}
+
+.theme-toggle .icon-sun,
+.theme-toggle .to-light {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .to-dark {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .to-light {
+  display: inline;
+}
+
+/* 非按钮元素的主题触发点（如首页标题） */
+[data-theme-toggle]:not(button) {
+  cursor: pointer;
+}

@@ -1,0 +1,24 @@
+---
+layout: base.njk
+title: sumora — 小工具
+description: sumora 的在线小工具。
+---
+
+<section class="tool" id="tools">
+  <div class="section-head">
+    <span class="section-index">小工具</span>
+    <h2 class="section-title">在线小工具</h2>
+    <p class="section-desc">一些顺手写下的在线小工具，打开即用，不需要登录。</p>
+  </div>
+  {# 列表来自 src/tools/<工具名>/index.njk 的自动扫描，新增工具不用改这里 #}
+  <ul class="site-list">
+    {% for tool in collections.tools %}
+    <li class="site-list-item">
+      <a href="{{ tool.url }}">
+        <h4>{{ tool.data.toolName or tool.data.title }}</h4>
+        <p>{{ tool.data.toolSummary or tool.data.description }}</p>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

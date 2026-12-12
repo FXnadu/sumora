@@ -7,38 +7,34 @@
   <meta name="description" content="{{ description or "sumora" }}">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link href="https://fonts.bunny.net/css?family=inter:300,400,500|space-grotesk:300,400,500|lobster:400" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2">
-  <script>
-    // 主题：优先使用上次手动选择，否则跟随系统，避免闪烁
-    (function () {
-      const saved = localStorage.getItem("sumora-theme");
-      const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-      const theme = saved ? saved : (prefersLight ? "light" : "dark");
-      document.documentElement.setAttribute("data-theme", theme);
-    })();
-  </script>
+  {# 全站通用：主题初始化脚本（防闪烁）+ 主题变量 + 页面通用样式 #}
+  {% include "components/theme-head.njk" %}
+  <link rel="stylesheet" href="/assets/css/theme.css?v={{ assetVersion }}">
+  <link rel="stylesheet" href="/assets/css/style.css?v={{ assetVersion }}">
+  {# 页面按需补充自己的样式：front matter 里写 pageStyles 数组 #}
+  {% for href in pageStyles %}<link rel="stylesheet" href="{{ href }}?v={{ assetVersion }}">
+  {% endfor %}
 </head>
-<body>
+<body class="{{ bodyClass }}">
+
+  {# 全站通用：深浅色切换按钮，逻辑在 theme.js #}
+  {% include "components/theme-toggle.njk" %}
 
   <main>
     {{ content | safe }}
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-left">
-        <p class="footer-brand">sumora</p>
-        <p class="footer-slogan">对世界，保持夏天的温度</p>
-      </div>
-      <div class="footer-right">
-        <p class="footer-copy">&copy; {{ "now" | year }} · design by sumora</p>
-        <a class="footer-beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2025426509号-5</a>
-      </div>
-    </div>
-  </footer>
+  {# 页脚：变体由 front matter 的 footerVariant 控制，默认子页版（无备案号） #}
+  {% include "components/footer.njk" %}
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" integrity="sha384-wl5TeDVvOWt30Pbf8aSo2ZrzsOjddu3avOBvHe+p+OhJt9gP6w9YXmDkN5DK2/dF" crossorigin="anonymous"></script>
-  <script src="/assets/js/space.js"></script>
+  {# GSAP 锁定版本 + SRI 校验：改版本时必须同步更新 integrity #}
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
+  {# 全站通用脚本 #}
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/motion.js"></script>
+  {# 页面专属脚本：front matter 里写 pageScripts 数组 #}
+  {% for src in pageScripts %}<script src="{{ src }}?v={{ assetVersion }}"></script>
+  {% endfor %}
 </body>
 </html>

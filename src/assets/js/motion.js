@@ -1,46 +1,16 @@
 /**
- * Sumora 交互脚本 (GSAP)
+ * 全站共享动效 (GSAP)
  * - 入场动画
  * - 滚动显现
- * - 鼠标视差
+ * - 轨道呼吸
+ * 页面里没有对应元素时自动跳过，可安全地全站引入。
  */
 
 (function () {
   "use strict";
 
-  const THEME_KEY = "sumora-theme";
-
   function prefersReducedMotion() {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }
-
-  function getCurrentTheme() {
-    return document.documentElement.getAttribute("data-theme") || "dark";
-  }
-
-  function setTheme(theme) {
-    const root = document.documentElement;
-    // 切换瞬间禁用页面过渡：避免几十个元素同时做 0.3~0.6s 过渡导致掉帧，下一帧自动恢复
-    root.classList.add("theme-switching");
-    root.setAttribute("data-theme", theme);
-    requestAnimationFrame(() => root.classList.remove("theme-switching"));
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-    } catch (e) {
-      // 忽略隐私模式下的存储异常
-    }
-  }
-
-  function toggleTheme() {
-    setTheme(getCurrentTheme() === "dark" ? "light" : "dark");
-  }
-
-  function initThemeToggle() {
-    const title = document.querySelector(".hero-title");
-    if (!title) return;
-    title.style.cursor = "pointer";
-    title.title = "点击切换主题";
-    title.addEventListener("click", toggleTheme);
   }
 
   // ── 入场动画 ──
@@ -125,36 +95,9 @@
     });
   }
 
-  // ── 域名申请邮件 ──
-  // 静态站点无后端，输入用途后拼接 mailto 链接打开本地邮件客户端
-  function initDomainApply() {
-    const input = document.getElementById("applyReason");
-    const btn = document.getElementById("applyBtn");
-    if (!input || !btn) return;
-
-    function send() {
-      const reason = input.value.trim();
-      const subject = encodeURIComponent("二级域名申请");
-      const body = encodeURIComponent(
-        reason ? `我想申请一个二级域名，用途如下：\n${reason}` : "我想申请一个二级域名。"
-      );
-      window.location.href = `mailto:deepwhitex@qq.com?subject=${subject}&body=${body}`;
-    }
-
-    btn.addEventListener("click", send);
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") send();
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", () => {
-    initThemeToggle();
-
-    // GSAP 动画
     initEntrance();
     initScrollReveal();
     initOrbitAnimation();
-
-    initDomainApply();
   });
 })();

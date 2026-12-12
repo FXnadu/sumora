@@ -1,16 +1,42 @@
+const fs = require("fs");
+const path = require("path");
+
 module.exports = function (eleventyConfig) {
   // 复制静态资源到输出目录
   eleventyConfig.addPassthroughCopy("src/assets");
+
+  // 板块化目录：src/<板块>/<条目名>/index.njk
+  // 每个条目文件夹里的 css/js 原样输出到 /<板块>/<条目名>/，并自动汇总成同名集合供列表页遍历
+  // （新增条目文件夹后需要重启 dev server，已有文件夹里加文件不用）
+  const sections = ["tools", "ailab"];
+  for (const section of sections) {
+    const sectionDir = path.join(__dirname, "src", section);
+    if (!fs.existsSync(sectionDir)) continue;
+
+    for (const entry of fs.readdirSync(sectionDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      eleventyConfig.addPassthroughCopy({
+        [`src/${section}/${entry.name}/*.{css,js}`]: `${section}/${entry.name}`,
+      });
+    }
+
+    eleventyConfig.addCollection(section, (api) =>
+      api
+        .getFilteredByGlob(`src/${section}/*/index.njk`)
+        .sort((a, b) => a.inputPath.localeCompare(b.inputPath))
+    );
+  }
 
   // 注册 Nunjucks 自定义过滤器
   eleventyConfig.addNunjucksFilter("year", function () {
     return new Date().getFullYear().toString();
   });
 
+  // 静态资源版本号：每次构建自动更新，不用手动改 ?v=
+  eleventyConfig.addGlobalData("assetVersion", () => Date.now().toString(36));
+
   // 扫描拍立得图片文件夹，供 hero 随机展示（往文件夹放图后重新构建即自动生效）
   eleventyConfig.addGlobalData("polaroid", () => {
-    const fs = require("fs");
-    const path = require("path");
     const dir = path.join(__dirname, "src", "assets", "images", "polaroid");
     const exts = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".svg"];
     let files = [];

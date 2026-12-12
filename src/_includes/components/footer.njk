@@ -1,0 +1,32 @@
+{#
+  页脚组件
+  - footerVariant = "full"    首页版：左右两栏 + 备案号（仅首页使用）
+  - footerVariant = "compact" 子页默认版：单行居中，不写备案号
+  - footerVariant = "none"    不渲染（页面需要自带页脚时用）
+  规则：备案号只挂在首页（符合“首页底部展示备案号”的要求），
+  其余页面一律走 compact，新增子页面不需要任何额外配置。
+#}
+{% set variant = footerVariant or "compact" %}
+
+{% if variant == "full" %}
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <p class="footer-brand">sumora</p>
+      <p class="footer-slogan">对世界，保持夏天的温度</p>
+    </div>
+    <div class="footer-right">
+      <p class="footer-copy">&copy; {{ "now" | year }} · design by sumora</p>
+      <a class="footer-beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2025426509号-5</a>
+    </div>
+  </div>
+</footer>
+{% elif variant != "none" %}
+<footer class="site-footer site-footer--compact">
+  <div class="footer-compact">
+    <span class="footer-brand">sumora</span>
+    <span class="footer-slogan">对世界，保持夏天的温度</span>
+    <span class="footer-copy">&copy; {{ "now" | year }} · design by sumora</span>
+  </div>
+</footer>
+{% endif %}
