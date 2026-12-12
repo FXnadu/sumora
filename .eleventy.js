@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const buildJsonLd = require("./lib/structured-data");
 
 module.exports = function (eleventyConfig) {
   // 复制静态资源到输出目录
@@ -30,6 +31,15 @@ module.exports = function (eleventyConfig) {
   // 注册 Nunjucks 自定义过滤器
   eleventyConfig.addNunjucksFilter("year", function () {
     return new Date().getFullYear().toString();
+  });
+
+  // 页面 JSON-LD 结构化数据（逻辑见 lib/structured-data.js）
+  eleventyConfig.addNunjucksFilter("jsonLd", buildJsonLd);
+
+  // 日期转 ISO 字符串，供 sitemap 的 lastmod 使用
+  eleventyConfig.addNunjucksFilter("isoDate", function (value) {
+    const date = value instanceof Date ? value : new Date(value);
+    return isNaN(date.getTime()) ? "" : date.toISOString();
   });
 
   // 静态资源版本号：每次构建自动更新，不用手动改 ?v=

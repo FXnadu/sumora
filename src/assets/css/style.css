@@ -387,6 +387,48 @@ section {
   }
 }
 
+/* 工具页常见问题：内容同时用于 FAQPage 结构化数据 */
+.tool-faq {
+  margin-top: 4rem;
+  max-width: 760px;
+}
+
+.tool-faq-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: var(--silver);
+  margin-bottom: 1.5rem;
+}
+
+.tool-faq-item {
+  border-top: 1px solid var(--border);
+  padding: 1rem 0;
+}
+
+.tool-faq-item:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.tool-faq-q {
+  cursor: pointer;
+  color: var(--silver);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  list-style: none;
+}
+
+.tool-faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.tool-faq-a {
+  margin-top: 0.75rem;
+  color: var(--silver-dim);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
 /* Mission 理念 — 纯文本流，类 Markdown */
 .mission h2 {
   font-family: var(--font-display);

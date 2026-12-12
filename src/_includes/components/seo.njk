@@ -1,0 +1,38 @@
+{#
+  SEO / GEO 通用头部
+  - canonical：统一用 site.url + page.url 生成绝对地址
+  - Open Graph + Twitter Card：分享到社交平台 / 被 AI 引用时展示
+  - JSON-LD：交给 lib/structured-data.js 生成
+  页面需要补充时，在 front matter 写 ogImage / toolName / toolSummary / faq 即可。
+#}
+{%- set pageTitle = title or site.name -%}
+{%- set pageDesc = description or site.description -%}
+{%- set canonicalUrl = site.url + page.url -%}
+<link rel="canonical" href="{{ canonicalUrl }}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="{{ site.locale }}">
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ pageDesc }}">
+<meta property="og:url" content="{{ canonicalUrl }}">
+{%- if ogImage %}
+<meta property="og:image" content="{{ site.url }}{{ ogImage }}">
+<meta name="twitter:image" content="{{ site.url }}{{ ogImage }}">
+{%- endif %}
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ pageTitle }}">
+<meta name="twitter:description" content="{{ pageDesc }}">
+{%- set seo = {
+  siteUrl: site.url,
+  siteName: site.name,
+  siteDescription: site.description,
+  url: page.url,
+  title: pageTitle,
+  description: pageDesc,
+  toolName: toolName,
+  toolSummary: toolSummary,
+  toolKeywords: toolKeywords,
+  faq: faq
+} %}
+{{ seo | jsonLd | safe }}

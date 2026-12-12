@@ -1,0 +1,18 @@
+{#
+  工具页常见问题
+  - 内容来自 front matter 的 faq（[{ q, a }]）
+  - 同一份数据也会输出成 FAQPage 结构化数据，所以这里的问答必须是页面上真实可见的内容
+#}
+{%- if faq and faq.length %}
+<section class="tool-faq" aria-labelledby="tool-faq-title">
+  <h2 id="tool-faq-title" class="tool-faq-title">常见问题</h2>
+  <div class="tool-faq-list">
+    {%- for item in faq %}
+    <details class="tool-faq-item">
+      <summary class="tool-faq-q">{{ item.q or item.question }}</summary>
+      <p class="tool-faq-a">{{ item.a or item.answer }}</p>
+    </details>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}

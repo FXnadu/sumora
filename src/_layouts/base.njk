@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ title or "sumora" }}</title>
-  <meta name="description" content="{{ description or "sumora" }}">
+  <title>{{ title or site.name }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  {# SEO / GEO：canonical、Open Graph、JSON-LD 统一在组件里生成 #}
+  {% include "components/seo.njk" %}
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link href="https://fonts.bunny.net/css?family=inter:300,400,500|space-grotesk:300,400,500|lobster:400" rel="stylesheet">
   {# 全站通用：主题初始化脚本（防闪烁）+ 主题变量 + 页面通用样式 #}
